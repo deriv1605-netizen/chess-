@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Шахматы</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Yandex Games SDK -->
+<script src="https://yandex.ru/games/sdk/v2"></script>
+
+<!-- Firebase compat SDK (v10) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- ============ SHARED SVG GRADIENTS FOR PREMIUM PIECES ============ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- White (ivory) -->
+    <linearGradient id="grad-white" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="50" y2="100">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="35%"  stop-color="#f3efe2"/>
+      <stop offset="70%"  stop-color="#d6cfbb"/>
+      <stop offset="100%" stop-color="#9c8f72"/>
+    </linearGradient>
+    <radialGradient id="shine-white" gradientUnits="userSpaceOnUse" cx="40" cy="24" r="34">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Black (ebony) -->
+    <linearGradient id="grad-black" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="50" y2="100">
+      <stop offset="0%"   stop-color="#5c5c5c"/>
+      <stop offset="35%"  stop-color="#333333"/>
+      <stop offset="70%"  stop-color="#181818"/>
+      <stop offset="100%" stop-color="#030303"/>
+    </linearGradient>
+    <radialGradient id="shine-black" gradientUnits="userSpaceOnUse" cx="40" cy="24" r="34">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- ============ MENU ============ -->
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <div class="logo">
+        <svg viewBox="0 0 90 90" class="logo-svg">
+          <circle cx="45" cy="45" r="42" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25"/>
+          <path d="M45 15l5 12 12-6-6 12 12 5-12 5 6 12-12-6-5 12-5-12-12 6 6-12-12-5 12-5-6-12 12 6z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="title" data-i18n="title">Шахматы</h1>
+
+      <div class="mode-select mode-select-4">
+        <button class="mode-btn active" data-mode="ai">
+          <span class="mode-ico">🤖</span>
+          <span data-i18n="vsAI">Против ИИ</span>
+        </button>
+        <button class="mode-btn" data-mode="local">
+          <span class="mode-ico">👥</span>
+          <span data-i18n="vsLocal">Вдвоём</span>
+        </button>
+        <button class="mode-btn" data-mode="quick">
+          <span class="mode-ico">⚡</span>
+          <span data-i18n="quickMatch">Быстрая игра</span>
+        </button>
+        <button class="mode-btn" data-mode="friend">
+          <span class="mode-ico">🔑</span>
+          <span data-i18n="friendMatch">С кодом</span>
+        </button>
+      </div>
+
+      <!-- AI panel -->
+      <div id="ai-panel" class="panel">
+        <div class="opt-row">
+          <span class="opt-label" data-i18n="difficulty">Сложность</span>
+          <div class="segmented" id="difficulty-seg">
+            <button data-diff="easy" data-i18n="easy">Новичок</button>
+            <button data-diff="medium" class="active" data-i18n="medium">Любитель</button>
+            <button data-diff="hard" data-i18n="hard">Мастер</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-label" data-i18n="color">Цвет</span>
+          <div class="segmented" id="color-seg">
+            <button data-color="w" class="active" data-i18n="white">Белые</button>
+            <button data-color="b" data-i18n="black">Чёрные</button>
+            <button data-color="random" data-i18n="random">Случайно</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local panel -->
+      <div id="local-panel" class="panel hidden">
+        <label class="check-row">
+          <input type="checkbox" id="auto-flip">
+          <span data-i18n="autoFlip">Автоповорот доски</span>
+        </label>
+      </div>
+
+      <!-- Online quick panel -->
+      <div id="online-quick-panel" class="panel hidden">
+        <div class="online-note" data-i18n="quickDesc">Поиск случайного соперника (3+0). Если за 8 секунд никто не нашёлся — играем с ИИ.</div>
+        <div id="matchmaking-status" class="matchmaking hidden">
+          <div class="spinner"></div>
+          <span data-i18n="searchOpponent">Поиск соперника...</span>
+        </div>
+      </div>
+
+      <!-- Online friend panel -->
+      <div id="online-friend-panel" class="panel hidden">
+        <div class="opt-row">
+          <span class="opt-label" data-i18n="enterCode">Введите код</span>
+          <div class="code-row">
+            <input type="text" id="friend-code-input" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off">
+            <button class="btn" id="join-friend-btn" data-i18n="join">Войти</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="create-friend-btn" data-i18n="createRoom">Создать комнату</button>
+        <div id="my-code-display" class="my-code hidden">
+          <span data-i18n="yourCode">Ваш код:</span> <strong id="my-code">0000</strong>
+          <div class="wait-note" data-i18n="shareCode">Поделитесь кодом с другом</div>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-lg" data-i18n="start">Начать игру</button>
+      <div class="stats-line" id="stats-line"></div>
+    </div>
+  </div>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <div id="game" class="screen hidden">
+    <div class="game-inner">
+
+      <div class="player-bar" id="bar-top">
+        <div class="player-name" id="name-top"></div>
+        <div class="player-time" id="time-top"></div>
+        <div class="captured-row" id="captured-top"></div>
+        <div class="adv" id="adv-top"></div>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board"></div>
+        <div id="online-status" class="online-status hidden"></div>
+      </div>
+
+      <div class="player-bar" id="bar-bottom">
+        <div class="player-name" id="name-bottom"></div>
+        <div class="player-time" id="time-bottom"></div>
+        <div class="captured-row" id="captured-bottom"></div>
+        <div class="adv" id="adv-bottom"></div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="btn-undo" title="Отменить ход">
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6H4c0 4.4 3.6 8 8 8s8-3.6 8-8-3.6-8-8-8z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-hint" title="Подсказка">
+          <svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9v1zm3-19C8.1 2 5 5.1 5 9c0 2.4 1.2 4.5 3 5.7V17h8v-2.3c1.8-1.2 3-3.3 3-5.7 0-3.9-3.1-7-7-7z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-resign" title="Сдаться">
+          <svg viewBox="0 0 24 24"><path d="M6 3v18h2v-7h9l-2-4 2-4H8V3H6z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-sound" title="Звук">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.8-1-3.3-2.5-4v8c1.5-.7 2.5-2.2 2.5-4zM14 3.2v2.1c2.9.9 5 3.5 5 6.7s-2.1 5.8-5 6.7v2.1c4-1 7-4.6 7-8.8s-3-7.8-7-8.8z"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btn-menu" title="Меню">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ PROMOTION MODAL ============ -->
+  <div id="promo-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-title" data-i18n="promote">Выберите фигуру</div>
+      <div class="promo-options"></div>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER MODAL ============ -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-title" id="gameover-title"></div>
+      <div class="modal-sub" id="gameover-sub"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-rematch" data-i18n="rematch">Новая игра</button>
+        <button class="btn" id="btn-to-menu" data-i18n="toMenu">В меню</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
