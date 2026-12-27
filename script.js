@@ -49,152 +49,127 @@ const firebaseConfig = {
   };
 
   /* ============================================================
-     SVG PIECES
+     SVG PIECES — Cburnett standard + custom compositions
      ============================================================ */
-/* ============================================================
-   SVG PIECES — Cburnett standard (Wikimedia Commons, PD)
-   + custom compositions для 8 новых фигур
-   ============================================================ */
+  const CBURNETT_SVG = {
+    /* ---------- WHITE ---------- */
+    p_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/></g>`,
+    r_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M34 14l-3 3H14l-3-3" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M31 17v12.5H14V17" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M11 14h23" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/></g>`,
+    n_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" style="fill:#ffffff;stroke:#000000"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" style="fill:#ffffff;stroke:#000000"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" style="fill:#000000;stroke:#000000"/><path d="M15 15.5a.5 1.5 0 1 1-1 0 .5 1.5 0 1 1 1 0z" transform="matrix(.866 .5 -.5 .866 6.5 -.5)" style="fill:#000000;stroke:#000000"/></g>`,
+    b_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><g style="fill:#ffffff;stroke:#000000;stroke-linecap:butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
+    q_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><g style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" transform="matrix(1 0 0 -1 0 40)"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V7l-5 12-4-10-4 10-5-12v18l-7-11z"/></g><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" style="fill:#ffffff;stroke:#000000;stroke-linecap:butt"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
+    k_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22.5 11.63V6M20 8h5" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" style="fill:#ffffff;stroke:#000000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" style="fill:#ffffff;stroke:#000000"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
+    /* ---------- BLACK ---------- */
+    p_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/></g>`,
+    r_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M14 29.5v-13h17v13H14z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter;stroke-linecap:butt"/><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/></g>`,
+    n_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" style="fill:#000000;stroke:#000000"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" style="fill:#000000;stroke:#000000"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" style="fill:#ffffff;stroke:#ffffff"/><path d="M15 15.5a.5 1.5 0 1 1-1 0 .5 1.5 0 1 1 1 0z" transform="matrix(.866 .5 -.5 .866 6.5 -.5)" style="fill:#ffffff;stroke:#ffffff"/></g>`,
+    b_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><g style="fill:#000000;stroke:#000000;stroke-linecap:butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`,
+    q_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><g style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" transform="matrix(1 0 0 -1 0 40)"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V7l-5 12-4-10-4 10-5-12v18l-7-11z"/></g><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" style="fill:#000000;stroke:#000000;stroke-linecap:butt"/><path d="M11 38.5a35 35 1 0 0 23 0" transform="matrix(1 0 0 1 0 -5)" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/><path d="M11.5 29.5c3.5-1 18.5-1 22 0M12 33c6-1 15-1 21 0" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`,
+    k_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-opacity:1"><path d="M22.5 11.63V6" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" style="fill:#000000;stroke:#000000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" style="fill:#000000;stroke:#000000"/><path d="M20 8h5" style="fill:none;stroke:#ffffff;stroke-width:1.5;stroke-linejoin:miter"/><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`
+  };
 
-// Оригинальные SVG из набора Cburnett (viewBox 0 0 45 45)
-const CBURNETT_SVG = {
-  /* ---------- WHITE ---------- */
-  p_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/></g>`,
-  r_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M34 14l-3 3H14l-3-3" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M31 17v12.5H14V17" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5" style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M11 14h23" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/></g>`,
-  n_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" style="fill:#ffffff;stroke:#000000"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" style="fill:#ffffff;stroke:#000000"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" style="fill:#000000;stroke:#000000"/><path d="M15 15.5a.5 1.5 0 1 1-1 0 .5 1.5 0 1 1 1 0z" transform="matrix(.866 .5 -.5 .866 6.5 -.5)" style="fill:#000000;stroke:#000000"/></g>`,
-  b_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><g style="fill:#ffffff;stroke:#000000;stroke-linecap:butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
-  q_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><g style="fill:#ffffff;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" transform="matrix(1 0 0 -1 0 40)"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V7l-5 12-4-10-4 10-5-12v18l-7-11z"/></g><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" style="fill:#ffffff;stroke:#000000;stroke-linecap:butt"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
-  k_w: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22.5 11.63V6M20 8h5" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" style="fill:#ffffff;stroke:#000000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" style="fill:#ffffff;stroke:#000000"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" style="fill:none;stroke:#000000;stroke-linejoin:miter"/></g>`,
+  const BASE_PAWN = 'M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z';
+  const BASE_WIDE = 'M9 39h27v-3H9v3zM12 36v-4h21v4H12z';
 
-  /* ---------- BLACK ---------- */
-  p_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/></g>`,
-  r_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M14 29.5v-13h17v13H14z" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter;stroke-linecap:butt"/><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5" style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"/></g>`,
-  n_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" style="fill:#000000;stroke:#000000"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" style="fill:#000000;stroke:#000000"/><path d="M9.5 25.5a.5.5 0 1 1-1 0 .5.5 0 1 1 1 0z" style="fill:#ffffff;stroke:#ffffff"/><path d="M15 15.5a.5 1.5 0 1 1-1 0 .5 1.5 0 1 1 1 0z" transform="matrix(.866 .5 -.5 .866 6.5 -.5)" style="fill:#ffffff;stroke:#ffffff"/></g>`,
-  b_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><g style="fill:#000000;stroke:#000000;stroke-linecap:butt"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><path d="M25 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0z"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`,
-  q_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><g style="fill:#000000;stroke:#000000;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter"><path d="M8 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM24.5 7.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM41 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM16 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0zM33 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0z" transform="matrix(1 0 0 -1 0 40)"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V7l-5 12-4-10-4 10-5-12v18l-7-11z"/></g><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z" style="fill:#000000;stroke:#000000;stroke-linecap:butt"/><path d="M11 38.5a35 35 1 0 0 23 0" transform="matrix(1 0 0 1 0 -5)" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/><path d="M11.5 29.5c3.5-1 18.5-1 22 0M12 33c6-1 15-1 21 0" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`,
-  k_b: `<g style="fill:none;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"><path d="M22.5 11.63V6" style="fill:none;stroke:#000000;stroke-width:1.5;stroke-linejoin:miter"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" style="fill:#000000;stroke:#000000;stroke-linecap:butt;stroke-linejoin:miter"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" style="fill:#000000;stroke:#000000"/><path d="M20 8h5" style="fill:none;stroke:#ffffff;stroke-width:1.5;stroke-linejoin:miter"/><path d="M32 29.5s8.5-4 6.03-9.65C34.15 14 25 18 22.5 24.5l.01 2.1-.01-2.1C20 18 9.906 14 6.997 19.85c-2.497 5.65 4.853 9 4.853 9" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" style="fill:none;stroke:#ffffff;stroke-linejoin:miter"/></g>`
-};
+  function buildCustomPiece(type, isWhite) {
+    const fill = isWhite ? '#ffffff' : '#1a1a1a';
+    const stroke = '#000000';
+    const fillDetail = isWhite ? '#000000' : '#ffffff';
+    const S = `fill:${fill};stroke:${stroke};stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round`;
+    const F = `fill:${fillDetail};stroke:none`;
+    const ST = `fill:none;stroke:${stroke};stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round`;
 
-// Общая база пешки (используется в композициях)
-const BASE_PAWN = 'M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z';
-const BASE_WIDE = 'M9 39h27v-3H9v3zM12 36v-4h21v4H12z';
-
-// Композиции для 8 новых фигур (китбашинг из простых форм + базы Cburnett)
-function buildCustomPiece(type, isWhite) {
-  const fill = isWhite ? '#ffffff' : '#1a1a1a';
-  const stroke = '#000000';
-  const fillDetail = isWhite ? '#000000' : '#ffffff'; // для «деталей-вырезов» на тёмных
-  const S = `fill:${fill};stroke:${stroke};stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round`;
-  const F = `fill:${fillDetail};stroke:none`;
-  const ST = `fill:none;stroke:${stroke};stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round`;
-
-  switch (type) {
-    /* ---- КОБРА: голова коня → заменена на змеиный капюшон ---- */
-    case 'cobra':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M14 33 C14 28 26 30 26 25 C26 21 18 21 18 17 C18 13 24 12 22.5 10" style="${ST}"/>
-        <ellipse cx="22.5" cy="11" rx="7" ry="5"/>
-        <circle cx="22.5" cy="7" r="3"/>
-        <circle cx="21" cy="6.5" r="0.7" style="${F}"/>
-        <path d="M22.5 4 L22.5 2 M22.5 2.5 L21 1.5 M22.5 2.5 L24 1.5" style="${ST};stroke-width:1"/>
-      </g>`;
-
-    /* ---- ВОЛШЕБНИК: пешка + остроконечная шляпа ---- */
-    case 'wizard':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M15 33 C15 26 18 22 22.5 22 C27 22 30 26 30 33 Z"/>
-        <circle cx="22.5" cy="17" r="4"/>
-        <ellipse cx="22.5" cy="13" rx="9" ry="1.8"/>
-        <path d="M16.5 13 L22.5 3 L28.5 13 Z"/>
-        <path d="M22.5 7 L23 9 L25 9 L23.5 10.5 L24 12.5 L22.5 11.2 L21 12.5 L21.5 10.5 L20 9 L22 9 Z" style="${F}"/>
-      </g>`;
-
-    /* ---- СТРАЖ: пешка + шлем + щит с крестом ---- */
-    case 'guardian':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M14 33 C14 24 18 20 22.5 20 C27 20 31 24 31 33 Z"/>
-        <path d="M17.5 15 C17.5 11 19.5 8.5 22.5 8.5 C25.5 8.5 27.5 11 27.5 15 L27.5 20 L17.5 20 Z"/>
-        <path d="M22.5 8.5 L22.5 4 L24 5 L26 4 L25 6 L26 8 L24 7 L22.5 8.5"/>
-        <path d="M19 25 L26 25 L26 30.5 C26 32.5 25 33.5 22.5 34.5 C20 33.5 19 32.5 19 30.5 Z"/>
-        <path d="M22.5 26 L22.5 33 M20 29 L25 29" style="${ST};stroke-width:1.2"/>
-        <circle cx="20.5" cy="14" r="0.6" style="${F}"/>
-        <circle cx="24.5" cy="14" r="0.6" style="${F}"/>
-      </g>`;
-
-    /* ---- СЛЕДОПЫТ: упрощённая голова коня + компас ---- */
-    case 'pathfinder':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M17 33 C17 25 19 19 22 13 L25 8 L28 12 L30 16 C31 20 31 24 30 28 L30 33 Z"/>
-        <path d="M24 8 L26 4 L27.5 9.5 Z"/>
-        <circle cx="25.5" cy="13" r="0.8" style="${F}"/>
-        <polygon points="22.5,19 26.5,23 22.5,27 18.5,23" style="${ST};stroke-width:1.2"/>
-        <path d="M22.5 25 L22.5 21 M21 22.5 L22.5 21 L24 22.5" style="${ST};stroke-width:1"/>
-      </g>`;
-
-    /* ---- АВАНГАРД: пешка + воин + пика ---- */
-    case 'vanguard':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M15 33 C15 25 18 22 22.5 22 C27 22 30 25 30 33 Z"/>
-        <circle cx="22.5" cy="18" r="4"/>
-        <path d="M18 17 C18 13 20 11 22.5 11 C25 11 27 13 27 17 Z"/>
-        <path d="M22.5 30 L22.5 4" style="${ST};stroke-width:1.5"/>
-        <polygon points="22.5,1 20.5,5.5 22.5,4.5 24.5,5.5"/>
-      </g>`;
-
-    /* ---- БЕРСЕРК: ферзь + рога + злые глаза ---- */
-    case 'berserker':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="${BASE_WIDE}"/>
-        <path d="M15 32 L15 20 C15 15 18 13 22.5 13 C27 13 30 15 30 20 L30 32 Z"/>
-        <path d="M15 18 L15 8 L19 14 L22.5 6 L26 14 L30 8 L30 18 Z"/>
-        <polygon points="15,8 12,3 17,6"/>
-        <polygon points="30,8 33,3 28,6"/>
-        <polygon points="19,14 21,16 19,17 18,15" style="${F}"/>
-        <polygon points="26,14 24,16 26,17 27,15" style="${F}"/>
-        <path d="M20 19 L22.5 21 L25 19" style="${ST}"/>
-      </g>`;
-
-    /* ---- МАГИСТР: слон + книга/свиток на груди ---- */
-    case 'magister':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M15 32 C15 24 17 20 22.5 20 C28 20 30 24 30 32 Z"/>
-        <path d="M17 20 C17 14 20 10 22.5 8 C25 10 28 14 28 20 Z"/>
-        <path d="M22.5 12 L22.5 18" style="${ST};stroke-width:1.2"/>
-        <circle cx="22.5" cy="8" r="2"/>
-        <rect x="20" y="22" width="5" height="6"/>
-        <path d="M21 24 L24 24 M21 26 L24 26" style="${ST};stroke-width:0.9"/>
-      </g>`;
-
-    /* ---- ГВАРДЕЕЦ КОРОЛЯ: король + щит с крестом ---- */
-    case 'kingsguard':
-      return `<g style="${S}">
-        <path d="${BASE_PAWN}"/>
-        <path d="M15 32 L15 22 C15 18 18 16 22.5 16 C27 16 30 18 30 22 L30 32 Z"/>
-        <circle cx="22.5" cy="14" r="4"/>
-        <path d="M18 12 L18 7 L20.5 10 L22.5 5 L24.5 10 L27 7 L27 12 Z"/>
-        <path d="M22.5 4 L22.5 1 M21 2.5 L24 2.5" style="${ST};stroke-width:1.2"/>
-        <path d="M19 21 L26 21 L26 27 C26 29 25 30.5 22.5 31.5 C20 30.5 19 29 19 27 Z"/>
-        <path d="M22.5 22 L22.5 30 M20 26 L25 26" style="${ST};stroke-width:1.2"/>
-      </g>`;
-
-    default:
-      return `<g style="${S}"><path d="${BASE_PAWN}"/></g>`;
+    switch (type) {
+      case 'cobra':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M14 33 C14 28 26 30 26 25 C26 21 18 21 18 17 C18 13 24 12 22.5 10" style="${ST}"/>
+          <ellipse cx="22.5" cy="11" rx="7" ry="5"/>
+          <circle cx="22.5" cy="7" r="3"/>
+          <circle cx="21" cy="6.5" r="0.7" style="${F}"/>
+          <path d="M22.5 4 L22.5 2 M22.5 2.5 L21 1.5 M22.5 2.5 L24 1.5" style="${ST};stroke-width:1"/>
+        </g>`;
+      case 'wizard':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M15 33 C15 26 18 22 22.5 22 C27 22 30 26 30 33 Z"/>
+          <circle cx="22.5" cy="17" r="4"/>
+          <ellipse cx="22.5" cy="13" rx="9" ry="1.8"/>
+          <path d="M16.5 13 L22.5 3 L28.5 13 Z"/>
+          <path d="M22.5 7 L23 9 L25 9 L23.5 10.5 L24 12.5 L22.5 11.2 L21 12.5 L21.5 10.5 L20 9 L22 9 Z" style="${F}"/>
+        </g>`;
+      case 'guardian':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M14 33 C14 24 18 20 22.5 20 C27 20 31 24 31 33 Z"/>
+          <path d="M17.5 15 C17.5 11 19.5 8.5 22.5 8.5 C25.5 8.5 27.5 11 27.5 15 L27.5 20 L17.5 20 Z"/>
+          <path d="M22.5 8.5 L22.5 4 L24 5 L26 4 L25 6 L26 8 L24 7 L22.5 8.5"/>
+          <path d="M19 25 L26 25 L26 30.5 C26 32.5 25 33.5 22.5 34.5 C20 33.5 19 32.5 19 30.5 Z"/>
+          <path d="M22.5 26 L22.5 33 M20 29 L25 29" style="${ST};stroke-width:1.2"/>
+          <circle cx="20.5" cy="14" r="0.6" style="${F}"/>
+          <circle cx="24.5" cy="14" r="0.6" style="${F}"/>
+        </g>`;
+      case 'pathfinder':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M17 33 C17 25 19 19 22 13 L25 8 L28 12 L30 16 C31 20 31 24 30 28 L30 33 Z"/>
+          <path d="M24 8 L26 4 L27.5 9.5 Z"/>
+          <circle cx="25.5" cy="13" r="0.8" style="${F}"/>
+          <polygon points="22.5,19 26.5,23 22.5,27 18.5,23" style="${ST};stroke-width:1.2"/>
+          <path d="M22.5 25 L22.5 21 M21 22.5 L22.5 21 L24 22.5" style="${ST};stroke-width:1"/>
+        </g>`;
+      case 'vanguard':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M15 33 C15 25 18 22 22.5 22 C27 22 30 25 30 33 Z"/>
+          <circle cx="22.5" cy="18" r="4"/>
+          <path d="M18 17 C18 13 20 11 22.5 11 C25 11 27 13 27 17 Z"/>
+          <path d="M22.5 30 L22.5 4" style="${ST};stroke-width:1.5"/>
+          <polygon points="22.5,1 20.5,5.5 22.5,4.5 24.5,5.5"/>
+        </g>`;
+      case 'berserker':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="${BASE_WIDE}"/>
+          <path d="M15 32 L15 20 C15 15 18 13 22.5 13 C27 13 30 15 30 20 L30 32 Z"/>
+          <path d="M15 18 L15 8 L19 14 L22.5 6 L26 14 L30 8 L30 18 Z"/>
+          <polygon points="15,8 12,3 17,6"/>
+          <polygon points="30,8 33,3 28,6"/>
+          <polygon points="19,14 21,16 19,17 18,15" style="${F}"/>
+          <polygon points="26,14 24,16 26,17 27,15" style="${F}"/>
+          <path d="M20 19 L22.5 21 L25 19" style="${ST}"/>
+        </g>`;
+      case 'magister':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M15 32 C15 24 17 20 22.5 20 C28 20 30 24 30 32 Z"/>
+          <path d="M17 20 C17 14 20 10 22.5 8 C25 10 28 14 28 20 Z"/>
+          <path d="M22.5 12 L22.5 18" style="${ST};stroke-width:1.2"/>
+          <circle cx="22.5" cy="8" r="2"/>
+          <rect x="20" y="22" width="5" height="6"/>
+          <path d="M21 24 L24 24 M21 26 L24 26" style="${ST};stroke-width:0.9"/>
+        </g>`;
+      case 'kingsguard':
+        return `<g style="${S}">
+          <path d="${BASE_PAWN}"/>
+          <path d="M15 32 L15 22 C15 18 18 16 22.5 16 C27 16 30 18 30 22 L30 32 Z"/>
+          <circle cx="22.5" cy="14" r="4"/>
+          <path d="M18 12 L18 7 L20.5 10 L22.5 5 L24.5 10 L27 7 L27 12 Z"/>
+          <path d="M22.5 4 L22.5 1 M21 2.5 L24 2.5" style="${ST};stroke-width:1.2"/>
+          <path d="M19 21 L26 21 L26 27 C26 29 25 30.5 22.5 31.5 C20 30.5 19 29 19 27 Z"/>
+          <path d="M22.5 22 L22.5 30 M20 26 L25 26" style="${ST};stroke-width:1.2"/>
+        </g>`;
+      default:
+        return `<g style="${S}"><path d="${BASE_PAWN}"/></g>`;
+    }
   }
-}
 
-function pieceSVG(type, color) {
-  const isWhite = color === 'w';
-  const key = type + '_' + (isWhite ? 'w' : 'b');
-  const inner = CBURNETT_SVG[key] || buildCustomPiece(type, isWhite);
-  return `<svg class="piece-svg ${isWhite ? 'pw' : 'pb'}" viewBox="0 0 45 45" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
-}
+  function pieceSVG(type, color) {
+    const isWhite = color === 'w';
+    const key = type + '_' + (isWhite ? 'w' : 'b');
+    const inner = CBURNETT_SVG[key] || buildCustomPiece(type, isWhite);
+    return `<svg class="piece-svg ${isWhite ? 'pw' : 'pb'}" viewBox="0 0 45 45" preserveAspectRatio="xMidYMid meet">${inner}</svg>`;
+  }
 
   /* ============================================================
      BOARD OPERATIONS
@@ -215,7 +190,7 @@ function pieceSVG(type, color) {
       b[6][c] = { t: 'p', c: 'w' };
       b[7][c] = { t: back[c], c: 'w' };
     }
-    return { board: b, size: 8, turn: 'w', castling: 15, ep: null, halfmove: 0, fullmove: 1, wk: [7, 4], bk: [0, 4] };
+    return { board: b, size: 8, turn: 'w', castling: 15, ep: null, halfmove: 0, fullmove: 1, wk: [7, 4], bk: [0, 4], moveCount: 0 };
   }
 
   function setupChaos() {
@@ -230,7 +205,6 @@ function pieceSVG(type, color) {
       b[10][c] = { t: midChaos[c], c: 'w' };
       b[11][c] = { t: backChaos[c], c: 'w' };
     }
-    // Guardian lives
     for (let c = 0; c < 12; c++) {
       if (b[1][c] && b[1][c].t === 'guardian') b[1][c].lives = 2;
       if (b[10][c] && b[10][c].t === 'guardian') b[10][c].lives = 2;
@@ -240,7 +214,7 @@ function pieceSVG(type, color) {
       if (b[11][c] && b[11][c].t === 'k') wk = [11, c];
       if (b[0][c] && b[0][c].t === 'k') bk = [0, c];
     }
-    return { board: b, size: 12, turn: 'w', castling: 0, ep: null, halfmove: 0, fullmove: 1, wk: wk, bk: bk, guardianSwaps: { w: true, b: true } };
+    return { board: b, size: 12, turn: 'w', castling: 0, ep: null, halfmove: 0, fullmove: 1, wk: wk, bk: bk, guardianSwaps: { w: true, b: true }, moveCount: 0 };
   }
 
   /* ============================================================
@@ -510,7 +484,8 @@ function pieceSVG(type, color) {
       ep: (move.double && size === 8) ? [(fr + tr) >> 1, fc] : null,
       halfmove: (piece.t === 'p' || captured) ? 0 : state.halfmove + 1,
       fullmove: state.turn === 'b' ? state.fullmove + 1 : state.fullmove,
-      wk: wk, bk: bk, guardianSwaps: guardianSwaps
+      wk: wk, bk: bk, guardianSwaps: guardianSwaps,
+      moveCount: (state.moveCount || 0) + 1
     };
 
     if (captured && captured.t === 'guardian' && !move.swap && !move.kingSwap) {
@@ -576,7 +551,8 @@ function pieceSVG(type, color) {
       fullmove: state.fullmove || 1,
       wk: state.wk || null,
       bk: state.bk || null,
-      guardianSwaps: state.guardianSwaps || null
+      guardianSwaps: state.guardianSwaps || null,
+      moveCount: state.moveCount || 0
     };
   }
 
@@ -593,7 +569,8 @@ function pieceSVG(type, color) {
       fullmove: data.fullmove || 1,
       wk: data.wk || null,
       bk: data.bk || null,
-      guardianSwaps: data.guardianSwaps || { w: false, b: false }
+      guardianSwaps: data.guardianSwaps || { w: false, b: false },
+      moveCount: data.moveCount || 0
     };
   }
 
@@ -653,7 +630,8 @@ function pieceSVG(type, color) {
     roomRef: null,
     listeners: [],
     disconnectTimer: null,
-    lastProcessedMoveKey: null
+    lastProcessedMoveKey: null,
+    syncInterval: null
   };
 
   let cells = [];
@@ -772,7 +750,7 @@ function pieceSVG(type, color) {
     const topColor = game.flipped ? 'w' : 'b';
     const botIsHuman = botColor === game.humanColor;
     const topIsHuman = topColor === game.humanColor;
-    document.getElementById('bot-name').textContent = botIsHuman ? (game.online ? 'Вы' : 'Вы') : (game.online ? 'Соперник' : 'ИИ');
+    document.getElementById('bot-name').textContent = botIsHuman ? 'Вы' : (game.online ? 'Соперник' : 'ИИ');
     document.getElementById('top-name').textContent = topIsHuman ? 'Вы' : (game.online ? 'Соперник' : 'ИИ');
     document.getElementById('bot-avatar').style.background = botColor === 'w' ? 'linear-gradient(135deg, #f0f0e8, #c0c0b0)' : 'linear-gradient(135deg, #444, #111)';
     document.getElementById('top-avatar').style.background = topColor === 'w' ? 'linear-gradient(135deg, #f0f0e8, #c0c0b0)' : 'linear-gradient(135deg, #444, #111)';
@@ -831,12 +809,48 @@ function pieceSVG(type, color) {
   }
 
   /* ============================================================
-     MOVE EXECUTION
+     MOVE EXECUTION (с анимацией)
      ============================================================ */
   function doMove(move, opts) {
     opts = opts || {};
     if (game.gameOver) return;
 
+    // === 1. ЗАХВАТ ПОЗИЦИЙ ДЛЯ АНИМАЦИИ ===
+    const animSteps = [];
+    const fromCell = cells[move.from[0]] && cells[move.from[0]][move.from[1]];
+    const toCell = cells[move.to[0]] && cells[move.to[0]][move.to[1]];
+
+    if (fromCell && toCell) {
+      const fr = fromCell.getBoundingClientRect();
+      const tr = toCell.getBoundingClientRect();
+      if (move.swap || move.kingSwap) {
+        animSteps.push({ toR: move.to[0], toC: move.to[1], dx: fr.left - tr.left, dy: fr.top - tr.top });
+        if (game.state.board[move.to[0]][move.to[1]]) {
+          animSteps.push({ toR: move.from[0], toC: move.from[1], dx: tr.left - fr.left, dy: tr.top - fr.top });
+        }
+      } else {
+        animSteps.push({ toR: move.to[0], toC: move.to[1], dx: fr.left - tr.left, dy: fr.top - tr.top });
+      }
+    }
+    if (move.castle === 'K') {
+      const rf = cells[move.from[0]] && cells[move.from[0]][7];
+      const rt = cells[move.from[0]] && cells[move.from[0]][5];
+      if (rf && rt) {
+        const fr = rf.getBoundingClientRect();
+        const tr = rt.getBoundingClientRect();
+        animSteps.push({ toR: move.from[0], toC: 5, dx: fr.left - tr.left, dy: fr.top - tr.top });
+      }
+    } else if (move.castle === 'Q') {
+      const rf = cells[move.from[0]] && cells[move.from[0]][0];
+      const rt = cells[move.from[0]] && cells[move.from[0]][3];
+      if (rf && rt) {
+        const fr = rf.getBoundingClientRect();
+        const tr = rt.getBoundingClientRect();
+        animSteps.push({ toR: move.from[0], toC: 3, dx: fr.left - tr.left, dy: fr.top - tr.top });
+      }
+    }
+
+    // === 2. ПРИМЕНИТЬ ХОД ===
     game.stateStack.push(game.state);
     game.posHistory.push(positionKey(game.state));
     const captured = getCapturedPiece(game.state, move);
@@ -857,7 +871,26 @@ function pieceSVG(type, color) {
     updateBoard();
     updateInfo();
 
-    // Push to Firebase in online mode (only if not from network)
+    // === 3. АНИМАЦИЯ СКОЛЬЖЕНИЯ ===
+    for (const step of animSteps) {
+      const destCell = cells[step.toR] && cells[step.toR][step.toC];
+      if (!destCell) continue;
+      const pieceEl = destCell.querySelector('.piece');
+      if (!pieceEl) continue;
+      pieceEl.classList.add('animating-piece');
+      pieceEl.style.transition = 'none';
+      pieceEl.style.transform = `translate(${step.dx}px, ${step.dy}px) scale(1.06)`;
+      void pieceEl.offsetHeight;
+      pieceEl.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+      pieceEl.style.transform = 'translate(0, 0) scale(1)';
+      setTimeout(() => {
+        pieceEl.classList.remove('animating-piece');
+        pieceEl.style.transition = '';
+        pieceEl.style.transform = '';
+      }, 280);
+    }
+
+    // === 4. ОТПРАВКА В FIREBASE (если онлайн) ===
     if (game.online && !opts.fromNetwork && fbReady && online.roomId) {
       pushStateToFirebase(move);
     }
@@ -934,7 +967,6 @@ function pieceSVG(type, color) {
       title.textContent = wonByHuman ? '🎉 Победа!' : '😔 Поражение';
       sub.textContent = reason === 'checkmate' ? 'Мат' : reason === 'king_capture' ? 'Король повержен' : reason === 'resign' ? 'Сдача' : reason === 'disconnect' ? 'Соперник отключился' : '';
     }
-    // Push winner to Firebase if online
     if (game.online && fbReady && online.roomId) {
       fbDb.ref('rooms/' + online.roomId).update({ status: 'finished', winner: winner, reason: reason }).catch(() => {});
     }
@@ -1214,13 +1246,11 @@ function pieceSVG(type, color) {
       document.getElementById('my-code-display').classList.remove('hidden');
       showOnlineLine('Ожидание соперника...', 'ok');
 
-      // Wait for guest
       const guestRef = fbDb.ref('rooms/' + code + '/guestUid');
       const guestCb = guestRef.on('value', snap => {
         if (!snap.exists() || !snap.val()) return;
         if (online.opponentUid) return;
         online.opponentUid = snap.val();
-        // Fetch full room to get initial state
         fbDb.ref('rooms/' + code).once('value').then(rs => {
           const room = rs.val();
           if (!room) return;
@@ -1242,7 +1272,6 @@ function pieceSVG(type, color) {
       if (!snap.exists()) { showToast('Комната не найдена'); return; }
       const room = snap.val();
 
-      // Reconnect as host
       if (room.hostUid === online.myUid) {
         online.roomId = code;
         online.myColor = room.hostColor;
@@ -1259,7 +1288,6 @@ function pieceSVG(type, color) {
         return;
       }
 
-      // Already guest
       if (room.guestUid === online.myUid) {
         online.roomId = code;
         online.myColor = room.guestColor;
@@ -1270,11 +1298,9 @@ function pieceSVG(type, color) {
         return;
       }
 
-      // Room full
       if (room.guestUid) { showToast('Комната занята'); return; }
       if (room.status !== 'waiting') { showToast('Игра уже идёт'); return; }
 
-      // Join as guest
       await fbDb.ref('rooms/' + code).update({
         guestUid: online.myUid,
         status: 'playing'
@@ -1322,16 +1348,13 @@ function pieceSVG(type, color) {
   }
 
   function attachRoomListener(code, myColor) {
-    // Clean up previous listeners
     for (const l of online.listeners) { try { l.ref.off(l.event, l.cb); } catch (e) {} }
     online.listeners = [];
 
-    // Presence for me
     const myPresenceRef = fbDb.ref('rooms/' + code + '/presence/' + online.myUid);
     myPresenceRef.set(true);
     myPresenceRef.onDisconnect().remove();
 
-    // Watch opponent presence
     if (online.opponentUid) {
       const oppPresRef = fbDb.ref('rooms/' + code + '/presence/' + online.opponentUid);
       const oppPresCb = oppPresRef.on('value', snap => {
@@ -1347,7 +1370,6 @@ function pieceSVG(type, color) {
       online.listeners.push({ ref: oppPresRef, event: 'value', cb: oppPresCb });
     }
 
-    // Watch lastMove
     const lastMoveRef = fbDb.ref('rooms/' + code + '/lastMove');
     const lastMoveCb = lastMoveRef.on('value', snap => {
       const md = snap.val();
@@ -1355,19 +1377,16 @@ function pieceSVG(type, color) {
       if (md.by === online.myUid) return;
       if (game.gameOver) return;
 
-      // Turn enforcement — opponent can only move on their turn
       if (game.state.turn !== online.opponentColor) {
         console.warn('[online] Move received but it is not opponent turn — ignored');
         return;
       }
 
-      // Dedup — ignore duplicate lastMove
       const moveKey = JSON.stringify({ from: md.from, to: md.to, promo: md.promo, castle: md.castle, swap: md.swap, kingSwap: md.kingSwap, ts: md.timestamp });
       if (online.lastProcessedMoveKey === moveKey) return;
 
       const move = deserializeMoveFromFirebase(md);
 
-      // Anti-cheat: validate incoming move against FIDE rules
       if (!validateIncomingMove(move)) {
         console.warn('[online] Invalid move from opponent — ignored');
         return;
@@ -1378,7 +1397,6 @@ function pieceSVG(type, color) {
     });
     online.listeners.push({ ref: lastMoveRef, event: 'value', cb: lastMoveCb });
 
-    // Watch winner (for game over)
     const winnerRef = fbDb.ref('rooms/' + code + '/winner');
     const winnerCb = winnerRef.on('value', snap => {
       if (!snap.exists() || !snap.val()) return;
@@ -1391,6 +1409,35 @@ function pieceSVG(type, color) {
       });
     });
     online.listeners.push({ ref: winnerRef, event: 'value', cb: winnerCb });
+
+    // PERIODIC RE-SYNC (защита от зависания)
+    if (online.syncInterval) clearInterval(online.syncInterval);
+    online.syncInterval = setInterval(() => {
+      if (!game.online || game.gameOver || !online.roomId) return;
+      fbDb.ref('rooms/' + online.roomId).once('value').then(snap => {
+        const room = snap.val();
+        if (!room || !room.state || room.status === 'finished') return;
+
+        const remoteState = deserializeState(room.state);
+        const localCount = game.state.moveCount || 0;
+        const remoteCount = remoteState.moveCount || 0;
+
+        if (remoteCount > localCount) {
+          console.warn('[online] State behind — reloading from server');
+          game.state = remoteState;
+          game.lastMove = room.lastMove || null;
+          game.selected = null;
+          game.legalMoves = null;
+          updateBoard();
+          updateInfo();
+          showStatusBanner(game.state.turn === game.humanColor ? 'Ваш ход' : 'Ход соперника', '');
+        } else if (localCount > remoteCount) {
+          console.warn('[online] State ahead — re-pushing to server');
+          const lastMove = game.lastMove || { from: [0, 0], to: [0, 0] };
+          pushStateToFirebase(lastMove);
+        }
+      }).catch(() => {});
+    }, 4000);
   }
 
   function validateIncomingMove(move) {
@@ -1414,10 +1461,24 @@ function pieceSVG(type, color) {
       turn: game.state.turn,
       lastMove: Object.assign(serializeMoveForFirebase(move), { timestamp: firebase.database.ServerValue.TIMESTAMP })
     };
-    fbDb.ref('rooms/' + online.roomId).update(updates).catch(e => console.error('[online] push:', e));
+    let attempt = 0;
+    const tryPush = () => {
+      fbDb.ref('rooms/' + online.roomId).update(updates)
+        .catch(e => {
+          attempt++;
+          if (attempt < 4) {
+            console.warn('[online] push failed, retry', attempt, e);
+            setTimeout(tryPush, 250 * attempt);
+          } else {
+            console.error('[online] push failed after 4 attempts', e);
+          }
+        });
+    };
+    tryPush();
   }
 
   function cleanupOnline() {
+    if (online.syncInterval) { clearInterval(online.syncInterval); online.syncInterval = null; }
     if (online.disconnectTimer) { clearTimeout(online.disconnectTimer); online.disconnectTimer = null; }
     for (const l of online.listeners) { try { l.ref.off(l.event, l.cb); } catch (e) {} }
     online.listeners = [];
@@ -1471,7 +1532,6 @@ function pieceSVG(type, color) {
       });
     });
 
-    // Online toggle
     const onlineToggle = document.getElementById('online-toggle');
     const onlineOptions = document.getElementById('online-options');
     const startBtn = document.getElementById('start-btn');
