@@ -755,3 +755,10 @@ html, body {
 #online-status-line:empty { display: none; }
 #online-status-line.error { color: #ff9a9a; }
 #online-status-line.ok { color: #a8e8b8; }
+
+/* ============ PIECE ANIMATION ============ */
+.piece.animating-piece {
+  z-index: 100;
+  will-change: transform;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
